@@ -1,0 +1,47 @@
+{% extends "./base.html" %}
+{% block title %} EMPLEADOS {% endblock %}
+{% block body %}
+<div class="row">
+    <div class="col-md-4 offset-md-4">
+        <h2>EDITAR EMPLEADOS</h2>
+        <div class="card">
+            <div class="card-body">
+                <form action="/formularioeditarEmpleado/" method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <div class="form-group">
+                            <input type="text" id="txtrut" name="txtrut" value="{{empleado.rut}}"      class="form-control"
+                             placeholder="RUT" required minlength="10" maxlength="12" readonly>
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <input type="text" id="txtnombre" name="txtnombre" value="{{empleado.nombre}}" class="form-control"
+                             placeholder="NOMBRE" required maxlength="15">
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <input type="text" id="txtapellido" name="txtapellido" value="{{empleado.apellido}}" class="form-control"
+                             placeholder="APELLIDO" required maxlength="15">
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <input type="text" id="txtcargo" name="txtcargo" value="{{empleado.cargo}}" class="form-control"
+                             placeholder="CARGO" required maxlength="20">
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <input type="number" id="txtedad" name="txtedad" value="{{empleado.edad}}" class="form-control"
+                             placeholder="EDAD" required min="1" max="100   ">
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <button title="Salvar" type="submit" class="btn btn-success btn-block text-white">GUARDAR</button>
+                            <button title="Limpiar" type="reset" class="btn btn-danger btn-block text-white">CANCELAR</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

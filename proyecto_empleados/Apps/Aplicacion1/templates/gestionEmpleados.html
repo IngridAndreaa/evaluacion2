@@ -1,0 +1,77 @@
+{% extends "./base.html" %}
+{% block title %} EMPLEADOS {% endblock %}
+{% block body %}
+<div class="row">
+    <div class="col-sm-12 col-md-6 col-lg-4 col-xl-4">
+        <h2>REGISTRAR EMPLEADOS</h2>
+        <div class="card">
+            <div class="card-body">
+                <form action="/registrarEmpleado/" method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <div class="form-group">
+                            <input type="text" id="txtrut" name="txtrut" class="form-control"
+                             placeholder="RUT" required minlength="10" maxlength="12">
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <input type="text" id="txtnombre" name="txtnombre" class="form-control"
+                             placeholder="NOMBRE" required maxlength="15">
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <input type="text" id="txtapellido" name="txtapellido" class="form-control"
+                             placeholder="APELLIDO" required maxlength="15">
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <input type="text" id="txtcargo" name="txtcargo" class="form-control"
+                             placeholder="CARGO" required maxlength="20">
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <input type="number" id="txtedad" name="txtedad" class="form-control"
+                             placeholder="EDAD" required min="1" max="100   ">
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <button title="Salvar" type="submit" class="btn btn-success btn-block text-white">GUARDAR</button>
+                            <button title="Limpiar" type="reset" class="btn btn-danger btn-block text-white">CANCELAR</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-7 col-lg-8 col-xl-8">
+        <h1>LISTADO DE EMPLEADOS</h1>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>RUT</th>
+                        <th>NOMBRE</th>
+                        <th>APELLIDO</th>
+                        <th>CARGO</th>
+                        <th>EDAD</th>
+                        <th colspan="2"> OPCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registro in empleados %}
+                    <tr>
+                        <td>{{registro.rut}}</td>
+                        <td>{{registro.nombre}}</td>
+                        <td>{{registro.apellido}}</td>
+                        <td>{{registro.cargo}}</td>
+                        <td>{{registro.edad}}</td>
+                        <td><a href="editarEmpleado/{{registro.rut}}" class="btn btn-info">EDITAR</a></td>
+                        <td><a href="borrarEmpleado/{{registro.rut}}" class="btn btn-danger">BORRAR</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
