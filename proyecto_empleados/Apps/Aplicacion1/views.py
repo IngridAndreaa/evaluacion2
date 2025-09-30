@@ -17,8 +17,17 @@ def registrarEmpleado(request):
     vempleado = Empleado.objects.create(rut=vrut,nombre=vnombre,apellido=vapellido,cargo=vcargo,edad=vedad) # pylint: disable=no-member
     return redirect('/')
 
+def borrarEmpleado(request, rut):
+    #Crear una variable que recupere el empleado que desea eliminar
+    vempleado = Empleado.objects.get(rut=rut) # pylint: disable=no-member #obtener(get)el rut del empleado a partir del parametro rut
+    vempleado.delete() #Borrar empleado
+    #proceder  a redireccionar  hacia la ruta raiz de la aplicacion que se debe importar previamente para que funcione
+    return redirect('/')
+
 def editarEmpleado(request, rut):
-    vempleado = Empleado.objects.get(rut=rut) # pylint: disable=no-member
+     #Crear una variable que recupere el empleado que desea editar
+    vempleado = Empleado.objects.get(rut=rut) # pylint: disable=no-member #obtener(get)el rut del empleado a partir del parametro rut
+    #retornar un render a una plantilla y enviar el rut del empleado para visualizar los datos que seran editados
     return render(request, "editarempleado.html", {"empleado":vempleado})
 
 def formularioeditarEmpleado(request):
@@ -36,7 +45,3 @@ def formularioeditarEmpleado(request):
     vempleado.save()
     return redirect('/')
 
-def borrarEmpleado(request, rut):
-    vempleado = Empleado.objects.get(rut=rut) # pylint: disable=no-member
-    vempleado.delete()
-    return redirect('/')
